@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>صيدليات سلام | السنطة</title>
+  <meta name="description" content="صيدليات سلام في السنطة — مفتوحة 24 ساعة. اطلب من واتساب أو اتصل بنا.">
+  <style>
+    :root{--red:#c62d0c;--cream:#fff8f2;--ink:#1a1210;--muted:#66544c;--line:#f4d9c6}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+    .wrap{max-width:1050px;margin:auto;padding:16px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 14px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+    .mark{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px}
+    .open{display:block;color:var(--muted);font-size:13px;font-weight:400}
+    .open:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2bbf6b;margin-inline-end:6px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--red);border-radius:10px;padding:8px 16px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;cursor:pointer}
+    .btn.secondary{background:#fff;color:var(--red)}
+    section{padding:26px 0;border-bottom:1px solid var(--line)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:34px}
+    h2{font-size:24px;margin-bottom:8px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:8px;text-align:right;min-height:44px}
+    .card[aria-pressed="true"]{border-color:var(--red);background:#fff0e4}
+    .card h3{font-size:14px;margin:6px 0 2px}
+    .card small{color:var(--muted);font-size:12px}
+    .card button{width:100%;margin-top:8px}
+    .order{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px}
+    label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+    input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--cream);padding:11px 12px;font:inherit;color:var(--ink)}
+    textarea{min-height:88px;resize:vertical}
+    .picked{display:flex;gap:7px;flex-wrap:wrap}
+    .picked button{border:1px solid var(--red);background:#fff0e4;border-radius:20px;padding:6px 10px;color:var(--ink);font:inherit}
+    .picked button:after{content:" ✕";color:var(--red)}
+    #sendArea{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#fffffff2;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+    #sendArea .btn{width:min(520px,100%);margin:auto}
+    dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}
+    dt{font-weight:700} dd{margin:0;color:var(--muted)}
+    @media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">س</div><div>صيدليات سلام<small class="open">مفتوحين 24 ساعة</small></div></div>
+    <a class="btn secondary" href="tel:+201021326881">اتصل بينا</a>
+  </header>
+
+  <section>
+    <h1>اطلب دواك</h1>
+    <div class="order">
+      <div class="picked" id="picked"></div>
+      <label for="note">اكتب اسم الدوا أو طلبك</label>
+      <textarea id="note" placeholder="مثال: بانادول أدفانس، وعلبة لبن أطفال"></textarea>
+      <label for="addr">عنوانك (للتوصيل داخل السنطة)</label>
+      <input id="addr" placeholder="مثال: شارع الجيش، عمارة 7">
+    </div>
+  </section>
+
+  <section>
+    <h2>اختار من المنتجات</h2>
+    <label for="search">ابحث عن منتج</label>
+    <input id="search" type="search" placeholder="ابحث عن منتج">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>زورنا أو كلمنا</h2>
+    <dl>
+      <dt>الفرع الأول</dt><dd>شارع الجيش بجوار عمارة السلام (مول جني)</dd>
+      <dt>الفرع الثاني</dt><dd>أمام جراج سيارات مجلس المدينة (الافتتاح قريبًا)</dd>
+      <dt>التوصيل</dt><dd>للمنازل داخل مدينة السنطة</dd>
+      <dt>التليفون</dt><dd><a href="tel:+201021326881" dir="ltr">010 2132 6881</a> — <a href="tel:+20404471960" dir="ltr">040 447 1960</a></dd>
+    </dl>
+  </section>
+  <p style="color:var(--muted);font-size:12px">الأسعار والمتاح بيتأكدوا من الصيدلية قبل التحضير. استشر الصيدلي أو الطبيب قبل استخدام أي دواء.</p>
+</div>
+<div id="sendArea"><button class="btn" id="send" type="button">ابعت الطلب على واتساب</button></div>
+
+<script>
+const items=[
+["panadol-extra","بانادول إكسترا 24 قرص","مسكنات"],
+["abimol-extra","أبيمول إكسترا 20 قرص","مسكنات"],
+["brufen-400","بروفين 400 مجم 30 قرص","مسكنات"],
+["congestal","كونجستال 20 قرص","برد وحساسية"],
+["otrivin","أوتريفين قطرة أنف 15 مل","برد وحساسية"],
+["rotahelex","روتاهيلكس إكسترا استحلاب 24","برد وحساسية"],
+["linex","لاينكس كبسولات 14","معدة وهضم"],
+["enterogermina","إنتروجيرمينا 20 أمبولة","معدة وهضم"],
+["centrum","سنتروم إنرجي 30 قرص","فيتامينات"],
+["c-zinc","سي زنك 30 كبسولة","فيتامينات"],
+["omega3","أوميجا 3 زيت السمك 30 كبسولة","فيتامينات"],
+["bepanthen","بيبانثين كريم مرطب 30 جم","بشرة"],
+["anthelios","لاروش بوزيه أنثيليوس SPF 50","بشرة"],
+["dermactive","ديرماكتيف غسول 200 مل","بشرة"],
+["nivea-soft","نيفيا سوفت كريم 100 مل","بشرة"],
+["elvive","لوريال إلفيف شامبو 200 مل","شعر"],
+["selengena","سيلنجينا شامبو ضد القشرة","شعر"],
+["pampers","بامبرز بيبي دراي مقاس 1","أم وطفل"],
+["johnsons","جونسون شامبو أطفال 200 مل","أم وطفل"],
+["sensodyne","سينسوداين معجون 100 مل","أسنان"],
+["bionime","شرائط سكر بيونيم GM100","أجهزة ومستلزمات"],
+["rossmax-thermometer","ترمومتر روسماكس رقمي","أجهزة ومستلزمات"],
+["betadine","بيتادين مطهر 120 مل","إسعافات"],
+["cure-aid","بلاستر مقاوم للمياه 20 قطعة","إسعافات"]
+];
+const picked=[];
+const $=id=>document.getElementById(id);
+const grid=$("grid"),pickedEl=$("picked"),search=$("search"),note=$("note"),addr=$("addr");
+function render(){
+ const q=search.value.trim();
+ grid.innerHTML=items.filter(i=>!q||i[1].includes(q)||i[2].includes(q)).map(i=>{
+  const on=picked.includes(i[0]);
+  return `<button type="button" class="card" data-id="${i[0]}" aria-pressed="${on}"><h3>${i[1]}</h3><small>${i[2]}</small><br><b>${on?"✓ في الطلب":"أضف للطلب"}</b></button>`;
+ }).join("");
+ pickedEl.innerHTML=picked.map(id=>{const p=items.find(i=>i[0]===id);return `<button type="button" data-remove="${id}">${p[1]}</button>`}).join("");
+}
+grid.onclick=e=>{const b=e.target.closest("[data-id]");if(!b)return;const id=b.dataset.id,i=picked.indexOf(id);i>=0?picked.splice(i,1):picked.push(id);render()}
+pickedEl.onclick=e=>{const b=e.target.closest("[data-remove]");if(!b)return;picked.splice(picked.indexOf(b.dataset.remove),1);render()}
+search.oninput=render;
+function msg(){
+ const l=["السلام عليكم، عايز أطلب:"];
+ picked.forEach(id=>l.push("- "+items.find(i=>i[0]===id)[1]));
+ if(note.value.trim())l.push(note.value.trim());
+ if(addr.value.trim())l.push("العنوان: "+addr.value.trim());
+ return l.join("\n");
+}
+$("send").onclick=()=>location.href="https://wa.me/201021326881?text="+encodeURIComponent(msg());
+render();
+</script>
+</body>
+</html>
